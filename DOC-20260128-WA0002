@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Krutik Bro 🎉</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at bottom, #020024, #090979, #000);
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* Typing Text */
+#typingText {
+  position: fixed;
+  top: 40%;
+  width: 100%;
+  text-align: center;
+  font-size: 42px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 
+    0 0 10px #ff004f,
+    0 0 20px #ffae00,
+    0 0 40px #ff004f;
+  z-index: 9999;
+  letter-spacing: 2px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff004f; }
+  to   { text-shadow: 0 0 30px #ffae00; }
+}
+
+/* Simple fireworks dots */
+.firework {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #fff;
+  border-radius: 50%;
+  animation: explode 1.5s infinite;
+}
+
+@keyframes explode {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(4); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="typingText"></div>
+
+<!-- Background Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* Typing Effect */
+const text = "🎉 HAPPY BIRTHDAY 🎂\nKRUTIK BRO 🔥";
+let i = 0;
+const speed = 100;
+
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("typingText").innerHTML =
+      text.substring(0, i + 1).replace("\n", "<br>");
+    i++;
+    setTimeout(typeEffect, speed);
+  }
+}
+typeEffect();
+
+/* Fireworks Effect */
+function createFirework() {
+  const fw = document.createElement("div");
+  fw.className = "firework";
+  fw.style.left = Math.random() * window.innerWidth + "px";
+  fw.style.top = Math.random() * window.innerHeight + "px";
+  fw.style.background = `hsl(${Math.random()*360},100%,60%)`;
+  document.body.appendChild(fw);
+
+  setTimeout(() => fw.remove(), 1500);
+}
+
+setInterval(createFirework, 200);
+</script>
+
+</body>
+</html>
